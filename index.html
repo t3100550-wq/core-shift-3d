@@ -1,0 +1,636 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e18">
+<meta name="description" content="CORE SHIFT 3D: Offline Puzzle. Explore six worlds and 60 mechanical sliding puzzles. Play offline, without ads or subscriptions.">
+<title>CORE SHIFT 3D — Offline Puzzle</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #080e18;
+    color: #eef5ff;
+    font-family: -apple-system, BlinkMacSystemFont, 
+                 "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: #65e9ff;
+    text-decoration: none;
+}
+
+a:hover {
+    color: white;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 22px 6%;
+    border-bottom: 1px solid #ffffff18;
+}
+
+nav strong {
+    letter-spacing: 3px;
+}
+
+nav a {
+    margin-right: 20px;
+    font-size: 14px;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 620px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 24px;
+    background:
+        radial-gradient(ellipse at 50% 40%, #12394d 0%, transparent 45%),
+        radial-gradient(ellipse at 80% 10%, #162b47 0%, transparent 40%),
+        #080e18;
+}
+
+.core {
+    width: 150px;
+    height: 150px;
+    border: 8px double #64e9ff;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 45px #40dfff55,
+                inset 0 0 30px #40dfff55;
+    margin-bottom: 30px;
+}
+
+.core span {
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg, #ecffff, #19c7f2);
+    transform: rotate(45deg);
+    border-radius: 9px;
+    box-shadow: 0 0 40px #39d9ff;
+}
+
+.eyebrow {
+    color: #65e9ff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+h1 {
+    font-size: clamp(40px, 9vw, 100px);
+    line-height: 1;
+    letter-spacing: -3px;
+    margin: 20px 0;
+}
+
+h1 span {
+    color: #65e9ff;
+    text-shadow: 0 0 35px #35d9ff77;
+}
+
+.hero h2 {
+    font-size: clamp(21px, 4vw, 32px);
+    color: #b8c7d8;
+}
+
+.hero p {
+    max-width: 650px;
+    color: #b8c7d8;
+}
+
+.button {
+    display: inline-block;
+    background: #65e9ff;
+    color: #080e18;
+    padding: 13px 30px;
+    font-weight: bold;
+    border-radius: 6px;
+    margin-top: 20px;
+}
+
+.button:hover {
+    background: white;
+    color: #080e18;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-evenly;
+    text-align: center;
+    padding: 30px 15px;
+    border-top: 1px solid #ffffff18;
+    border-bottom: 1px solid #ffffff18;
+}
+
+.stats strong {
+    display: block;
+    font-size: 42px;
+    line-height: 1.2;
+    color: #65e9ff;
+}
+
+.stats div {
+    color: #aebdce;
+}
+
+section {
+    max-width: 1050px;
+    margin: auto;
+    padding: 65px 24px;
+}
+
+section h2 {
+    font-size: clamp(27px, 5vw, 42px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+section h3 {
+    color: #65e9ff;
+    margin-top: 30px;
+}
+
+section p,
+section li {
+    color: #b8c7d8;
+}
+
+.world {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 0;
+    border-bottom: 1px solid #ffffff18;
+}
+
+.world-icon {
+    flex-shrink: 0;
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 25px;
+}
+
+.world h3 {
+    margin: 0;
+    color: white;
+}
+
+.world p {
+    margin: 3px 0 0;
+}
+
+.purchase {
+    border-left: 3px solid #65e9ff;
+    padding-left: 25px;
+    margin-top: 35px;
+}
+
+details {
+    border-bottom: 1px solid #253342;
+    padding: 20px 0;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+footer {
+    border-top: 1px solid #ffffff18;
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 14px;
+    color: #8091a6;
+}
+
+footer a {
+    margin: 8px;
+}
+
+@media (max-width: 600px) {
+    nav {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav a {
+        margin: 0 10px;
+    }
+
+    .hero {
+        min-height: 550px;
+    }
+
+    .stats strong {
+        font-size: 32px;
+    }
+
+    .stats div {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <strong>CORE SHIFT 3D</strong>
+    <div>
+        <a href="#game">Game</a>
+        <a href="#support">Support</a>
+        <a href="#privacy">Privacy</a>
+    </div>
+</nav>
+
+<header class="hero" id="game">
+
+    <div class="core" aria-hidden="true">
+        <span></span>
+    </div>
+
+    <div class="eyebrow">
+        OFFLINE · SINGLE PLAYER
+    </div>
+
+    <h1>CORE SHIFT <span>3D</span></h1>
+
+    <h2>Reconnect the Universe.</h2>
+
+    <p>
+        Slide mechanical modules, connect glowing energy
+        conduits and restore six mysterious worlds.
+        A premium 3D mechanical puzzle experience,
+        designed to be played at your own pace.
+    </p>
+
+    <a class="button" href="#worlds">
+        Explore Six Worlds
+    </a>
+
+</header>
+
+<div class="stats">
+    <div><strong>6</strong>Worlds</div>
+    <div><strong>60</strong>Puzzles</div>
+    <div><strong>10</strong>Free Levels</div>
+</div>
+
+<section id="worlds">
+
+    <h2>Six Worlds. One Mission.</h2>
+
+    <div class="world">
+        <div class="world-icon" style="color:#65e9ff;">◎</div>
+        <div>
+            <h3>Orbital Station</h3>
+            <p>Restore a futuristic space station.</p>
+        </div>
+    </div>
+
+    <div class="world">
+        <div class="world-icon" style="color:#448aff;">≈</div>
+        <div>
+            <h3>Abyss</h3>
+            <p>Explore the mysterious depths of the ocean.</p>
+        </div>
+    </div>
+
+    <div class="world">
+        <div class="world-icon" style="color:#d8b56d;">◇</div>
+        <div>
+            <h3>Lost Civilization</h3>
+            <p>Awaken forgotten ancient machinery.</p>
+        </div>
+    </div>
+
+    <div class="world">
+        <div class="world-icon" style="color:#a6dfff;">❄</div>
+        <div>
+            <h3>Frozen Frontier</h3>
+            <p>Reconnect energy systems beneath the ice.</p>
+        </div>
+    </div>
+
+    <div class="world">
+        <div class="world-icon" style="color:#ff7849;">◈</div>
+        <div>
+            <h3>Inferno</h3>
+            <p>Harness the energy of a volcanic world.</p>
+        </div>
+    </div>
+
+    <div class="world">
+        <div class="world-icon" style="color:#b78aff;">✦</div>
+        <div>
+            <h3>Singularity</h3>
+            <p>Master the ultimate cosmic energy challenge.</p>
+        </div>
+    </div>
+
+    <h2 style="margin-top:60px;">Think. Slide. Connect.</h2>
+
+    <ul>
+        <li>60 mechanical sliding puzzles.</li>
+        <li>Six distinctive 3D worlds.</li>
+        <li>Interactive tutorial and limited hints.</li>
+        <li>Three-star ratings and world medals.</li>
+        <li>Unlimited undo and replay.</li>
+        <li>Original music and sound effects.</li>
+        <li>No time limits.</li>
+        <li>Offline single-player gameplay.</li>
+    </ul>
+
+    <div class="purchase">
+        <h2>Play Free. Unlock Once.</h2>
+
+        <p>
+            Play the first 10 levels for free.
+            Unlock the remaining 50 levels with a single
+            optional one-time purchase.
+        </p>
+
+        <p>
+            No advertisements. No subscriptions.
+            No recurring fees. No purchasable hint currency.
+        </p>
+
+        <p>
+            Available for iPhone and iPad.
+            Supports English, Simplified Chinese,
+            Spanish, Japanese and Korean.
+        </p>
+    </div>
+
+</section>
+
+<section id="support">
+
+    <div class="eyebrow">PLAYER SUPPORT</div>
+
+    <h2>Technical Support</h2>
+
+    <p>
+        Need help with CORE SHIFT 3D?
+        Contact the developer for technical issues,
+        purchase enquiries, bug reports or feedback.
+    </p>
+
+    <a class="button" href="mailto:t3100550@gmail.com">
+        Contact Support
+    </a>
+
+    <p>
+        Email:
+        <a href="mailto:t3100550@gmail.com">
+            t3100550@gmail.com
+        </a>
+    </p>
+
+    <h3>Frequently Asked Questions</h3>
+
+    <details>
+        <summary>Can I play without an internet connection?</summary>
+        <p>
+            Yes. CORE SHIFT 3D is a single-player offline game.
+            An internet connection is only required for purchases,
+            restoring purchases and optional Game Center features.
+        </p>
+    </details>
+
+    <details>
+        <summary>How do I play?</summary>
+        <p>
+            Slide mechanical modules into available spaces.
+            Connect the energy inlet to the core to complete
+            each puzzle. The first level includes an
+            interactive tutorial.
+        </p>
+    </details>
+
+    <details>
+        <summary>How do I restore my purchase?</summary>
+        <p>
+            Connect to the internet and use the Apple Account
+            originally used for your purchase.
+            Open the game settings and select
+            Restore Purchases.
+        </p>
+    </details>
+
+    <details>
+        <summary>Are there advertisements or subscriptions?</summary>
+        <p>
+            No. The first 10 levels are free.
+            The remaining 50 levels can be unlocked through
+            one optional non-consumable purchase.
+        </p>
+    </details>
+
+    <details>
+        <summary>How do hints work?</summary>
+        <p>
+            Players start with five hint crystals.
+            Additional crystals can be earned through
+            first-time three-star completions and world
+            completion rewards. Hint crystals are not sold.
+        </p>
+    </details>
+
+    <details>
+        <summary>Is my game progress saved?</summary>
+        <p>
+            Game progress is stored locally on your device.
+            Uninstalling the game may delete your progress.
+            This release does not provide iCloud progress sync.
+        </p>
+    </details>
+
+    <details>
+        <summary>What if the game is running slowly?</summary>
+        <p>
+            Try disabling high-quality rendering or enabling
+            reduced motion in Settings.
+            If the issue continues, email support with your
+            device model, iOS version, app version and
+            a description of the issue.
+        </p>
+    </details>
+
+</section>
+
+<section id="privacy">
+
+    <div class="eyebrow">YOUR PRIVACY</div>
+
+    <h2>Privacy Policy</h2>
+
+    <p>Last updated: 26 December 2026</p>
+
+    <p>
+        This Privacy Policy describes the data practices of
+        CORE SHIFT 3D: Offline Puzzle, published by Xiang Li.
+    </p>
+
+    <h3>1. Offline Gameplay and Local Storage</h3>
+
+    <p>
+        CORE SHIFT 3D is primarily an offline,
+        single-player game. The developer does not operate
+        an external game server or require players to
+        create a game account.
+    </p>
+
+    <p>
+        Game progress, completed levels, best scores,
+        hint crystals and preferences are stored locally
+        on your device.
+    </p>
+
+    <h3>2. Advertising and Analytics</h3>
+
+    <p>
+        The game does not include third-party advertising
+        or analytics SDKs and does not track users for
+        advertising purposes.
+    </p>
+
+    <h3>3. In-App Purchases</h3>
+
+    <p>
+        Optional in-app purchases and purchase restoration
+        are processed by Apple through StoreKit.
+        The developer does not receive your payment card details.
+    </p>
+
+    <h3>4. Game Center</h3>
+
+    <p>
+        Game Center is optional. If you choose to connect,
+        the game may submit your total stars and achievement
+        completion information to Apple's Game Center services.
+        Apple processes this information under its own
+        privacy policy.
+    </p>
+
+    <p>
+        <a href="https://www.apple.com/legal/privacy/">
+            Apple Privacy Policy
+        </a>
+    </p>
+
+    <h3>5. Website Privacy</h3>
+
+    <p>
+        This website does not contain advertising trackers,
+        analytics scripts or data collection forms.
+        It does not set cookies of its own.
+    </p>
+
+    <p>
+        GitHub Pages, the website hosting provider,
+        may process IP addresses and request information
+        to operate and protect its services.
+    </p>
+
+    <p>
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
+            GitHub Privacy Statement
+        </a>
+    </p>
+
+    <h3>6. Email Support</h3>
+
+    <p>
+        If you contact the developer by email,
+        your email address and information voluntarily
+        provided will be used to respond to your enquiry.
+        Please do not send passwords, payment card details
+        or unnecessary sensitive information.
+    </p>
+
+    <p>
+        Support correspondence is retained only as needed
+        to respond to requests and comply with
+        applicable obligations.
+    </p>
+
+    <h3>7. Your Privacy Choices</h3>
+
+    <p>
+        You can play without connecting to Game Center.
+        Local game data may be removed by uninstalling
+        the application, which may result in loss of
+        game progress.
+    </p>
+
+    <p>
+        You may contact the developer to request access to
+        or deletion of applicable support correspondence,
+        subject to legal obligations.
+    </p>
+
+    <h3>8. Policy Updates</h3>
+
+    <p>
+        This policy may be updated when game features
+        or data practices change. The latest version
+        will be published on this website.
+    </p>
+
+    <h3>9. Contact</h3>
+
+    <p>
+        Developer: Xiang Li<br>
+        Application: CORE SHIFT 3D: Offline Puzzle<br>
+        Email:
+        <a href="mailto:t3100550@gmail.com">
+            t3100550@gmail.com
+        </a>
+    </p>
+
+</section>
+
+<footer>
+    <strong>CORE SHIFT 3D</strong>
+    <p>© 2026 Xiang Li. All rights reserved.</p>
+    <a href="#game">Home</a>
+    <a href="#support">Technical Support</a>
+    <a href="#privacy">Privacy Policy</a>
+</footer>
+
+</body>
+</html>
